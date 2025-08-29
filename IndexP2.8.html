@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chèn video YouTube</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        padding: 20px;
+    }
+
+    .video-wrapper {
+        width: 100%;
+        max-width: 900px;
+        aspect-ratio: 16 / 9;
+        margin: 20px auto;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        background-color: #000; 
+    }
+
+    .video-iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+    .below {
+        max-width: 900px;
+        margin: 18px auto 0;
+        padding: 0 12px;
+        line-height: 1.6;
+        color: #333;
+        text-align: justify;
+    }
+
+    @media (max-width: 480px) {
+        .video-wrapper {
+            border-radius: 8px;
+            margin: 14px 12px;
+        }
+        .below {
+            margin-top: 12px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="video-wrapper">
+        <iframe
+            class="video-iframe"
+            src="https://www.youtube.com/embed/_bWNPdHu7rg?si=HPa1ZRnZJBcxyXFT"
+            title="Video YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+    </div>
+    <p class="below">
+        Series Ăn Cơm Cùng Doraemon
+    </p>
+</body>
+</html>

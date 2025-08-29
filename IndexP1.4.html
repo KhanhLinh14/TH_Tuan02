@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form đăng ký thông tin</title>
+  <style>
+    :root{
+      --bg: #f3f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #0ea5a4;     
+      --accent-dark: #0b8e8c;
+      --radius: 10px;
+      --gap: 16px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .form-card{
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: 0 8px 28px rgba(15,23,42,0.08);
+      padding: 28px;
+    }
+
+    .form-card h1{
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .form-card p.lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form-grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+    }
+
+    .form-control label{
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--text);
+      background: white;
+      transition: box-shadow .12s ease, border-color .12s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(14,165,164,0.12);
+    }
+    .gender-row{
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .gender-row label{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .gender-row input[type="radio"]{
+      width: 16px;
+      height: 16px;
+    }
+    .btn-submit{
+      margin-top: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      transition: transform .06s ease, filter .12s ease;
+    }
+    .btn-submit:hover{
+      filter: brightness(0.95);
+    }
+    .btn-submit:active{
+      transform: translateY(1px);
+    }
+    .hint{
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    @media (min-width: 640px){
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    }
+  </style>
+</head>
+<body>
+  <form class="form-card" id="registerForm" novalidate>
+    <h1>Đăng ký thông tin</h1>
+    <p class="lead">Vui lòng điền thông tin cơ bản. Chúng tôi sẽ bảo mật dữ liệu của bạn.</p>
+
+    <div class="form-grid">
+      <div class="two-col">
+        <div class="form-control">
+          <label for="fullName">Họ và tên <span aria-hidden="true">*</span></label>
+          <input id="fullName" name="fullName" type="text" placeholder="Nhập họ tên" required />
+        </div>
+
+        <div class="form-control">
+          <label for="phone">Số điện thoại <span aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" placeholder="VD: 0988123456"
+                 pattern="^[0-9()+\s-]{7,20}$" inputmode="tel" required />
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label for="email">Email <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        <div class="hint">Chúng tôi sẽ dùng email để liên hệ xác nhận.</div>
+      </div>
+
+      <div class="form-control">
+        <label>Giới tính</label>
+        <div class="gender-row" role="radiogroup" aria-labelledby="genderLabel">
+          <label for="gender-male"><input id="gender-male" type="radio" name="gender" value="male" checked /> Nam</label>
+          <label for="gender-female"><input id="gender-female" type="radio" name="gender" value="female" /> Nữ</label>
+          <label for="gender-other"><input id="gender-other" type="radio" name="gender" value="other" /> Khác</label>
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label for="note">Ghi chú (tuỳ chọn)</label>
+        <textarea id="note" name="note" rows="4" placeholder="Bạn có thể để lại câu hỏi hoặc yêu cầu..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Gửi đăng ký</button>
+    </div>
+  </form>
+</body>
+</html>

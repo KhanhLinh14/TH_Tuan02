@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chèn audio MP3</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        padding: 20px;
+    }
+    .audio-container {
+        max-width: 400px; 
+        margin: 30px auto; 
+        padding: 15px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+
+    .audio-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    audio {
+        width: 100%; 
+        outline: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="audio-container">
+    <div class="audio-title">Bài hát của tôi</div>
+    <audio controls>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+</body>
+</html>

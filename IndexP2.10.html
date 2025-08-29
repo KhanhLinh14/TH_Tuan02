@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 15px 0 5px;
+      font-size: 24px;
+    }
+    header p {
+      color: #666;
+      font-size: 14px;
+    }
+    .skills {
+      max-width: 800px;
+      margin: 20px auto 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .skill {
+      background: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .card-content p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="img/Avatar.jpg" alt="Ảnh cá nhân">
+    <h1>Nguyễn Thị Khánh Linh</h1>
+    </p> Đam mê của mình là tạo ra những website đẹp, tiện ích và liên tục học hỏi để trở nên giỏi hơn mỗi ngày</p>
+  </header>
+
+  <section class="skills">
+    <span class="skill">HTML/CSS</span>
+    <span class="skill">JavaScript</span>
+    <span class="skill">SQL</span>
+    <span class="skill">UML</span>
+    <span class="skill">Power BI</span>
+    <span class="skill">Quản lý dự án</span>
+  </section>
+
+  <section class="projects">
+    <div class="card">
+      <img src="img/image009-10.jpg" alt="Hệ thống quản lý sinh viên">
+      <div class="card-content">
+        <h3>Hệ thống quản lý sinh viên</h3>
+        <p>Xây dựng hệ thống quản lý dữ liệu sinh viên với CRUD và phân quyền người dùng.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/download (4).png" alt="Dashboard phân tích dữ liệu">
+      <div class="card-content">
+        <h3>Dashboard phân tích dữ liệu</h3>
+        <p>Trực quan hóa dữ liệu bán hàng bằng Power BI, hỗ trợ ra quyết định nhanh chóng.</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

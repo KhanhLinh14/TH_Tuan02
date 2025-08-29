@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lịch Sự Kiện</title>
+  <style>
+    :root{
+      --bg: #0f1222;
+      --card: #121428;
+      --text: #eef2ff;
+      --muted: #a7b0c3;
+      --glass: rgba(255,255,255,0.04);
+      --gap: 14px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(800px 400px at 10% -10%, #1b2045, transparent),
+                  radial-gradient(600px 300px at 100% 0, #281f4e, transparent),
+                  var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px 18px;
+    }
+
+    header{
+      max-width:1100px;
+      margin:0 auto 22px;
+      padding:0 12px;
+    }
+    header h1{
+      margin:0 0 6px;
+      font-size:clamp(28px,4vw,42px);
+      letter-spacing:0.2px;
+    }
+    header p{ margin:0; color:var(--muted); }
+
+    .events{
+      max-width:1100px;
+      margin:18px auto;
+      display:grid;
+      gap:var(--gap);
+      padding:0 12px;
+    }
+
+    .event{
+      position:relative;
+      display:grid;
+      grid-template-columns:72px 1fr auto;
+      gap:12px 18px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:14px 16px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      overflow:hidden;
+    }
+    .event:hover{ transform: translateY(-4px); box-shadow:0 20px 40px rgba(2,6,23,0.7); }
+
+    .event::before{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:8px;
+      border-radius:14px 0 0 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      mix-blend-mode:overlay;
+    }
+
+    .date{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      width:72px;
+      height:72px;
+      border-radius:10px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      flex-shrink:0;
+    }
+    .date .day{ font-size:26px; font-weight:800; line-height:1; }
+    .date .mon{ font-size:11px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:0.6px; }
+
+    .info{ min-width:0; }
+    .title{ margin:0; font-size:16.5px; font-weight:700; }
+    .meta{ margin-top:6px; color:var(--muted); font-size:13px; }
+
+    .tag{
+      justify-self:end;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      font-size:12px;
+      color:var(--text);
+      white-space:nowrap;
+    }
+
+    .event.next{
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 0 6px rgba(255,255,255,0.03) inset;
+      transform: translateY(-6px);
+    }
+    .event.next .tag{
+      background: linear-gradient(90deg, rgba(255,126,95,0.18), rgba(254,180,123,0.12));
+      border-color: rgba(255,126,95,0.25);
+      color: #fff;
+    }
+    .event.past{
+      opacity:0.6;
+      filter:grayscale(.25);
+    }
+
+    @media (max-width:640px){
+      .event{ grid-template-columns:64px 1fr; gap:12px; }
+      .tag{ grid-column:1/ -1; justify-self:start; margin-left:80px; margin-top:6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lịch Sự Kiện</h1>
+    <p>Danh sách sự kiện — mỗi thẻ có màu theo ngày; gán <code>next</code> để highlight sự kiện gần nhất.</p>
+  </header>
+
+  <main class="events">
+    <article class="event weekday-4 next">
+      <div class="date">
+        <div class="day">28</div>
+        <div class="mon">08 • THU</div>
+      </div>
+      <div class="info">
+        <h3 class="title">Hội thảo Công Nghệ AI 2025</h3>
+        <div class="meta">TP.HCM • 09:00–12:00 • Trung tâm Hội nghị SECC</div>
+      </div>
+      <div class="tag">Hội thảo</div>
+    </article>
+
+    <article class="event weekday-6">
+      <div class="date">
+        <div class="day">30</div>
+        <div class="mon">08 • SAT</div>
+      </div>
+      <div class="info">
+        <h3 class="title">Workshop Thiết Kế UI/UX</h3>
+        <div class="meta">Hà Nội • 13:30–17:00 • Campus Innovation</div>
+      </div>
+      <div class="tag">Workshop</div>
+    </article>
+
+    <article class="event weekday-5 past">
+      <div class="date">
+        <div class="day">05</div>
+        <div class="mon">09 • FRI</div>
+      </div>
+      <div class="info">
+        <h3 class="title">Live Concert Mùa Thu</h3>
+        <div class="meta">Đà Nẵng • 19:30 • Sân khấu Biển Đông</div>
+      </div>
+      <div class="tag">Âm nhạc</div>
+    </article>
+
+    <article class="event weekday-0">
+      <div class="date">
+        <div class="day">01</div>
+        <div class="mon">10 • WED</div>
+      </div>
+      <div class="info">
+        <h3 class="title">Meetup Lập Trình Viên</h3>
+        <div class="meta">Cần Thơ • 18:00 • Co-working 13</div>
+      </div>
+      <div class="tag">Cộng đồng</div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thư viện ảnh</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f7f9fc;
+      padding: 2rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      transition: transform 240ms ease, box-shadow 240ms ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery">
+    <img src="img/2a9fbd810a22827cdb33.jpg" alt="Ảnh 1">
+    <img src="img/5a243fd08b73032d5a62.jpg" alt="Ảnh 2">
+    <img src="img/7a3ff1244687ced99796.jpg" alt="Ảnh 3">
+    <img src="img/7a3ff1244687ced99796.jpg" alt="Ảnh 4">
+    <img src="img/c8b63bb78c14044a5d05.jpg" alt="Ảnh 5">
+    <img src="img/pexels-nikhilkh-33571910.jpg" alt="Ảnh 6">
+  </main>
+</body>
+</html>

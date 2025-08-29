@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khảo sát ý kiến</title>
+  <style>
+    :root{
+      --bg:#fafafa;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --brand:#2563eb; 
+      --ring: #93c5fd;
+      --border:#e5e7eb;
+      --radius:16px;
+      --gap:14px;
+    }
+
+    *{ box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    .wrap{
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+      padding: 24px;
+    }
+
+    h1{
+      margin: 0 0 6px 0;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-align: left; 
+    }
+    p.lead{
+      margin: 0 0 20px 0;
+      color: var(--muted);
+    }
+
+    form{
+      display: grid;
+      gap: 22px; 
+    }
+
+    fieldset{
+      margin: 0;
+      padding: 0;
+      border: none;
+      display: grid;
+      gap: var(--gap);
+      text-align: left; 
+    }
+    legend{
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+
+    .option{
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+
+    input[type="radio"],
+    input[type="checkbox"]{
+      accent-color: var(--brand);
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex: none;
+      cursor: pointer;
+    }
+
+   
+    input[type="radio"]:focus-visible,
+    input[type="checkbox"]:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    label{
+      cursor: pointer;
+    }
+
+    textarea{
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font: inherit;
+    }
+    textarea::placeholder{ color: #9ca3af; }
+
+    .req{
+      color: var(--brand);
+      margin-left: 4px;
+      font-weight: 600;
+    }
+
+    .actions{
+      display: flex;
+      gap: 12px;
+      justify-content: flex-start; 
+    }
+    button{
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary{
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37,99,235,.25);
+    }
+    .btn-ghost{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hint{ color: var(--muted); font-size: 14px; margin-top: -4px; }
+
+
+    @media (max-width: 480px){
+      .card{ padding: 18px; }
+      h1{ font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card" role="region" aria-labelledby="title">
+      <h1 id="title">Khảo sát ý kiến</h1>
+      <p class="lead">Giúp chúng tôi cải thiện sản phẩm bằng cách trả lời vài câu hỏi nhanh.</p>
+
+      <form action="#" method="post" novalidate>
+        <fieldset>
+          <legend>Mức độ hài lòng<span class="req">*</span></legend>
+          <div class="option">
+            <input type="radio" id="sat-1" name="satisfaction" value="1" required />
+            <label for="sat-1">Rất không hài lòng</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="sat-2" name="satisfaction" value="2" />
+            <label for="sat-2">Không hài lòng</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="sat-3" name="satisfaction" value="3" />
+            <label for="sat-3">Bình thường</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="sat-4" name="satisfaction" value="4" />
+            <label for="sat-4">Hài lòng</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="sat-5" name="satisfaction" value="5" />
+            <label for="sat-5">Rất hài lòng</label>
+          </div>
+          <div class="hint" id="sat-hint">Chọn 1 mức phù hợp nhất với trải nghiệm của bạn.</div>
+        </fieldset>
+        <fieldset aria-describedby="feat-hint">
+          <legend>Bạn quan tâm đến những tính năng nào?</legend>
+          <div class="option">
+            <input type="checkbox" id="feat-a" name="features" value="speed" />
+            <label for="feat-a">Tốc độ</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="feat-b" name="features" value="ui" />
+            <label for="feat-b">Giao diện</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="feat-c" name="features" value="docs" />
+            <label for="feat-c">Tài liệu hướng dẫn</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="feat-d" name="features" value="support" />
+            <label for="feat-d">Hỗ trợ khách hàng</label>
+          </div>
+          <div class="hint" id="feat-hint">Có thể chọn nhiều mục.</div>
+        </fieldset>
+        <fieldset>
+          <legend>Góp ý thêm</legend>
+          <textarea id="feedback" name="feedback" placeholder="Hãy chia sẻ ý kiến cụ thể của bạn..."></textarea>
+        </fieldset>
+        <div class="actions">
+          <button class="btn-primary" type="submit">Gửi phản hồi</button>
+          <button class="btn-ghost" type="reset">Làm lại</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

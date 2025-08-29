@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CV — [Họ Tên]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1565d8;      /* Màu chủ đạo */
+      --muted:#6b7280;     /* Màu xám */
+      --bg:#f6f8fb;        /* Nền chung */
+      --card:#ffffff;      /* nền khối */
+      --accent:#e8f0ff;    /* nền nhạt cho cột */
+      --round:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    /* Container trung tâm */
+    .cv-wrap{
+      max-width:900px;
+      margin:0 auto;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));
+      border-radius:16px;
+      box-shadow:0 10px 30px rgba(16,24,40,0.08);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    /* Cột trái: xanh xám */
+    .side{
+      background: linear-gradient(180deg,var(--accent),#fff);
+      padding:28px 22px;
+      border-right:1px solid rgba(15,23,36,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .photo{
+      width:110px; height:110px; border-radius:12px; overflow:hidden;
+      box-shadow:0 8px 20px rgba(21,101,216,0.12); border:4px solid #fff;
+      margin-bottom:6px;
+    }
+    .photo img{ width:100%; height:100%; object-fit:cover; display:block }
+
+    .name{
+      font-size:20px; font-weight:700; color:var(--blue);
+    }
+    .role{ font-size:13px; color:var(--muted); margin-top:2px }
+
+    .contact, .skills, .education{
+      background:transparent; padding:8px 0;
+    }
+    .section-title{ font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px }
+
+    .contact p{ margin:6px 0; font-size:14px; color:#0f1724 }
+    .contact .muted{ color:var(--muted); font-size:13px }
+
+    .skill-list{ display:grid; gap:8px }
+    .skill{ display:flex; justify-content:space-between; align-items:center; gap:10px }
+    .skill .bar{ height:8px; flex:1; background:rgba(15,23,36,0.06); border-radius:999px; overflow:hidden; margin-left:10px }
+    .skill .bar > i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--blue), #5aa0ff); }
+
+    .education .edu-item{ margin-bottom:10px }
+    .edu-item .meta{ color:var(--muted); font-size:13px }
+
+    /* Cột phải: nội dung */
+    .main{
+      padding:28px 34px; background:var(--card);
+      display:flex; flex-direction:column; gap:18px;
+    }
+    .profile{ font-size:15px; color:#1f2937; line-height:1.6 }
+
+    .block{ padding:14px; border-radius:10px; background:linear-gradient(180deg, rgba(21,101,216,0.03), rgba(15,23,36,0.01)); }
+    .block h3{ margin:0 0 8px; font-size:16px; color:var(--blue) }
+
+    .exp-item{ display:flex; gap:14px; margin-bottom:12px }
+    .exp-left{ width:110px; flex-shrink:0 }
+    .exp-left .period{ font-weight:600; color:var(--muted); font-size:13px }
+    .exp-right .title{ font-weight:700; margin:0; font-size:15px }
+    .exp-right .org{ color:var(--muted); font-size:13px; margin-top:4px }
+    .exp-right .desc{ margin-top:8px; color:#1f2937; font-size:14px; line-height:1.5 }
+
+    /* Footer nhỏ */
+    .footer{ margin-top:6px; font-size:13px; color:var(--muted) }
+
+    /* responsive */
+    @media (max-width:880px){
+      .cv-wrap{ grid-template-columns:1fr; }
+      .side{ order:2; border-right:none; border-top:1px solid rgba(15,23,36,0.04) }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrap">
+    <aside class="side">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="photo"><img src="img/Avatar.jpg" alt="Ảnh đại diện"></div>
+        <div>
+          <div class="name">Nguyễn Thị Khánh Linh</div>
+          <div class="role">Front-end Developer</div>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="section-title">Thông tin liên hệ</div>
+        <p><strong>Email:</strong> a.nguyen@example.com</p>
+        <p><strong>Điện thoại:</strong> +84 912 345 678</p>
+        <p><strong>Địa chỉ:</strong> Hồ Chí Minh, Việt Nam</p>
+        <p class="muted">LinkedIn / GitHub / Portfolio</p>
+      </div>
+
+      <div class="skills">
+        <div class="section-title">Kỹ năng</div>
+        <div class="skill-list">
+          <div class="skill">
+            <div style="min-width:70px">HTML & CSS</div>
+            <div class="bar" style="max-width:150px"><i style="width:92%"></i></div>
+          </div>
+          <div class="skill">
+            <div style="min-width:70px">JavaScript</div>
+            <div class="bar" style="max-width:150px"><i style="width:82%"></i></div>
+          </div>
+          <div class="skill">
+            <div style="min-width:70px">React</div>
+            <div class="bar" style="max-width:150px"><i style="width:78%"></i></div>
+          </div>
+          <div class="skill">
+            <div style="min-width:70px">UI/UX</div>
+            <div class="bar" style="max-width:150px"><i style="width:70%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="education">
+        <div class="section-title">Học vấn</div>
+        <div class="edu-item">
+          <div style="font-weight:700">Đại học Công nghiệp TP Hồ Chí Minh — CNTT</div>
+          <div class="meta">2017 — 2021</div>
+          <div class="meta">GPA: 3.4/4.0</div>
+        </div>
+      </div>
+
+      <div class="footer">Sẵn sàng làm việc: <strong>Toàn thời gian</strong></div>
+    </aside>
+
+    <main class="main">
+      <section class="block profile">
+        <h3>Tóm tắt bản thân</h3>
+        <p>Tôi là Front-end Developer với hơn 3 năm kinh nghiệm trong việc xây dựng giao diện web responsive, tối ưu hiệu năng và trải nghiệm người dùng. Thích làm việc theo agile, có kinh nghiệm với React, TypeScript và hệ thống design tokens.</p>
+      </section>
+
+      <section class="block">
+        <h3>Kinh nghiệm làm việc</h3>
+
+        <div class="exp-item">
+          <div class="exp-left"><div class="period">2022 — Nay</div></div>
+          <div class="exp-right">
+            <div class="title">Senior Front-end Developer</div>
+            <div class="org">Công ty Công nghệ XYZ • Hồ Chí Minh</div>
+            <div class="desc">Phát triển và duy trì nhiều ứng dụng web quy mô lớn bằng React/TypeScript; tối ưu hoá hiệu năng; xây dựng component library dùng chung cho nhóm.</div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left"><div class="period">2020 — 2022</div></div>
+          <div class="exp-right">
+            <div class="title">Front-end Developer</div>
+            <div class="org">Start-up ABC • Hồ Chí Minh</div>
+            <div class="desc">Thiết kế giao diện người dùng, tích hợp REST API, và xây dựng landing pages chuyển đổi cao.</div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="block">
+        <h3>Hoạt động & Chứng chỉ</h3>
+        <ul style="margin:8px 0 0 18px;color:#0f1724;">
+          <li>Chứng chỉ: Google UX Design — 2023</li>
+          <li>Thành viên cộng đồng Front-end Hồ Chí Minh</li>
+          <li>Tổ chức workshop nhỏ về React Hooks (2024)</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

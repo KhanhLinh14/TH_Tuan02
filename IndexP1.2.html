@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Danh sách môn học yêu thích</title>
+  <style>
+    :root {
+      --bg: #d3dbef;       
+      --card: #ffffff;     
+      --text: #223043;     
+      --subtext: #6b7280;  
+      --accent: #2427f5;  
+      --radius: 20px;    
+    } 
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: grid;
+      place-items: center; 
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;   
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(128, 149, 239, 0.08);
+      padding: 28px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1 style="background-color:#10c9c9;">Danh sách môn học yêu thích</h1> 
+    <h2> Hệ Thống Thông Tin</h2>
+    <ul class="subjects">
+      <li>Cấu trúc dữ liệu Dữ Liệu Và Giải Thuật</li>
+      <li>Hệ Thống Công Nghệ Web</li>
+      <li> Hệ Quản Trị Cơ sở Dữ Liệu</li>
+      <li>Phân Tích Thiết Kế Hệ Thống</li>
+      <li>Lập Trình Hướng Đối Tượng</li>
+    </ul>
+    <h2>Môn Khác</h2>
+    <ul class="subjects">
+      <li>Kĩ Năng Sử Dụng Bàn Phím</li>
+      <li>Nguyên Lí Kế Toán</li>
+      <li>Toán Cao Cấp</li>
+      <li>Tâm lý học</li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Trang Giới thiệu bản thân</title>
+
+  <style>
+    :root {
+      --bg: #d3dbef;       
+      --card: #ffffff;     
+      --text: #223043;     
+      --subtext: #6b7280;  
+      --accent: #7476f2;  
+      --radius: 20px;    
+    } 
+ 
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: grid;
+      place-items: center; 
+      padding: 24px;
+    }
+
+
+    .card {
+      width: 100%;
+      max-width: 720px;   
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      padding: 28px;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 120px 1fr; 
+      gap: 20px;
+      align-items: center;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;           
+      object-fit: cover;            
+      border: 4px solid #fff;       
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.15);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+
+    .tagline {
+      margin: 0;
+      color: var(--subtext);
+    }
+    .section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .section h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      color: var(--accent);
+    }
+
+    ul { padding-left: 18px; margin: 0; }
+
+    .btn:active { transform: translateY(1px); }
+    @media (max-width: 560px) {
+      .profile { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <section class="profile">
+      <img class="avatar" src="img/Avatar.jpg" alt="Ảnh đại diện của tôi" />
+
+      <div>
+        <h1>Xin chào, mình là <strong>Khánh Linh</strong></h1>
+        <p class="tagline">Mình là sinh viên năm 3 ngành Hệ thống thông tin tại Đại học Công nghiệp TP. Hồ Chí Minh. Đam mê của mình là tạo ra những website đẹp, tiện ích và liên tục học hỏi để trở nên giỏi hơn mỗi ngày.</p>
+    </section>
+    <section class="section" aria-labelledby="about">
+      <h2 id="about">Về mình</h2>
+      <p>Mình đang tự học HTML/CSS cơ bản. 
+      <p>Mục tiêu: tạo những trang web đơn giản nhưng gọn gàng, dễ đọc và dễ dùng.<p>
+
+    <section class="section" aria-labelledby="info">
+      <h2 id="info">Thông tin cá nhân</h2>
+      <ul>
+        <li><strong>Địa điểm:</strong> TP Hồ Chí Minh, Việt Nam</li>
+        <li><strong>Email:</strong> nguyenthikhanhlinh2019dt@gmail.com</li>
+        <li><strong>Sở thích:</strong> Chụp ảnh, đọc sách,chơi thể thao,chơi game</li>
+      </ul>
+    </section> 
+  </main>
+</body>
+</html>
